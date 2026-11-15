@@ -1,11 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  FaReact, FaNodeJs, FaPython, FaGitAlt, FaGithub, FaWordpress 
-} from 'react-icons/fa';
+import { FaReact, FaNodeJs, FaPython } from 'react-icons/fa';
 import { SiExpress, SiMongodb, SiMysql } from 'react-icons/si';
-import { VscVscode } from 'react-icons/vsc';
-import { BsRobot } from 'react-icons/bs';
 
 const skillCategories = [
   {
@@ -28,16 +24,6 @@ const skillCategories = [
     skills: [
       { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
       { name: 'MongoDB', icon: <SiMongodb className="text-[#47A248]" /> },
-    ],
-  },
-  {
-    title: 'Tools / Platforms',
-    skills: [
-      { name: 'Git', icon: <FaGitAlt className="text-[#F05032]" /> },
-      { name: 'GitHub', icon: <FaGithub className="text-white" /> },
-      { name: 'VS Code', icon: <VscVscode className="text-[#007ACC]" /> },
-      { name: 'WordPress', icon: <FaWordpress className="text-[#21759B]" /> },
-      { name: 'AI Tools', icon: <BsRobot className="text-purple-400" /> },
     ],
   },
 ];
@@ -68,7 +54,9 @@ const Skills = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="flex flex-col items-start bg-slate-800/10 backdrop-blur-md p-5 sm:p-6 rounded-[1.5rem] border border-white/5 w-fit max-w-[380px]"
+              className={`flex flex-col items-start bg-slate-800/10 backdrop-blur-md p-5 sm:p-6 rounded-[1.5rem] border border-white/5 w-fit max-w-[380px] justify-self-center ${
+                idx === 2 ? 'md:col-span-2' : ''
+              }`}
             >
               <h3 className="text-lg font-semibold text-gradient mb-4 text-left w-full">{category.title}</h3>
               
