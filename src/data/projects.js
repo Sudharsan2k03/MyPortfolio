@@ -18,7 +18,7 @@ export const projectsList = [
       'Built an automated timetable generator with conflict detection for rooms and faculty.',
     ],
     techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
-    liveLink: 'https://faculty-workload-system.onrender.com/login',
+    liveLink: 'https://faculty-workload-system-ruddy.vercel.app/login',
     githubLink: 'https://github.com/Sudharsan2k03/faculty-workload-system',
   },
   {
