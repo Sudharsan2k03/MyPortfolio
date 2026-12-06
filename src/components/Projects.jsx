@@ -14,7 +14,7 @@ const projectsList = [
     title: 'Faculty Workload Allocation and Timetable Management System',
     description: 'Developed a full-stack web application to manage faculty details, subjects and classroom schedules.Implemented workload allocation to assign subjects to faculty members efficiently.Built an automated timetable generator with conflict detection for rooms and faculty.',
     techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
-    liveLink: 'https://faculty-workload-system.onrender.com/login',
+    liveLink: 'https://faculty-workload-system-ruddy.vercel.app/login',
     githubLink: 'https://github.com/Sudharsan2k03/faculty-workload-system',
   },
     {
