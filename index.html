@@ -1,10 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sudharsan R | Portfolio</title>
+
+    <title>Sudharsan R — Full Stack (MERN) &amp; React Native Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sudharsan R, a Full Stack Developer (MERN) and React Native Developer building scalable web applications and cross-platform mobile apps."
+    />
+    <meta name="author" content="Sudharsan R" />
+    <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sudharsan R — Full Stack (MERN) &amp; React Native Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer (MERN) and React Native Developer crafting scalable web and cross-platform mobile applications."
+    />
+    <meta property="og:site_name" content="Sudharsan R Portfolio" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sudharsan R — Full Stack (MERN) &amp; React Native Developer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Developer (MERN) and React Native Developer crafting scalable web and cross-platform mobile applications."
+    />
+
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,93 +1,75 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import {
+  FaEnvelope,
+  FaFileDownload,
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaWhatsapp,
+} from 'react-icons/fa';
+import { profile } from '../data/profile';
+import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
+import MagneticButton from './ui/MagneticButton';
 
-const links = [
-  {
-    id: 1,
-    child: <FaEnvelope size={30} />,
-    href: 'mailto:sudharsanramesh747@gmail.com',
-    style: 'hover:text-red-500',
-    ariaLabel: 'Email'
-  },
-  {
-    id: 2,
-    child: <FaGithub size={30} />,
-    href: 'https://github.com/Sudharsan2k03',
-    style: 'hover:text-gray-400',
-    ariaLabel: 'GitHub'
-  },
-  {
-    id: 3,
-    child: <FaLinkedin size={30} />,
-    href: 'https://www.linkedin.com/in/rsudharsan03/',
-    style: 'hover:text-blue-500',
-    ariaLabel: 'LinkedIn'
-  },
-  {
-    id: 4,
-    child: <FaWhatsapp size={30} />,
-    href: 'https://wa.me/9385781640',
-    style: 'hover:text-green-500',
-    ariaLabel: 'WhatsApp'
-  },
-  {
-    id: 5,
-    child: <FaInstagram size={30} />,
-    href: 'https://www.instagram.com/rsudharsan003/',
-    style: 'hover:text-pink-500',
-    ariaLabel: 'Instagram'
-  },
-];
+const SOCIAL_ICONS = {
+  email: <FaEnvelope size={24} />,
+  github: <FaGithub size={24} />,
+  linkedin: <FaLinkedin size={24} />,
+  whatsapp: <FaWhatsapp size={24} />,
+  instagram: <FaInstagram size={24} />,
+};
+
+const SOCIAL_HOVER = {
+  email: 'hover:text-rose-500 hover:border-rose-500/40',
+  github: 'hover:text-fg hover:border-fg/40',
+  linkedin: 'hover:text-blue-500 hover:border-blue-500/40',
+  whatsapp: 'hover:text-emerald-500 hover:border-emerald-500/40',
+  instagram: 'hover:text-pink-500 hover:border-pink-500/40',
+};
 
 const Contact = () => {
   return (
-    <section id="contact" className="w-full py-20 px-4 md:px-10 bg-slate-900 border-t border-slate-800">
-      <div className="max-w-screen-xl mx-auto flex flex-col justify-center items-center w-full h-full pb-10">
-        
-        <motion.div
-           initial={{ opacity: 0, y: 50 }}
-           whileInView={{ opacity: 1, y: 0 }}
-           viewport={{ once: true }}
-           transition={{ duration: 0.6 }}
-           className="text-center pb-12"
-        >
-          <h2 className="text-4xl font-bold inline border-b-4 text-slate-200 border-blue-500 font-poppins text-center">
-            Contact
-          </h2>
-          <p className="py-6 text-slate-400">Let's connect and create something meaningful together.</p>
-        </motion.div>
+    <section
+      id="contact"
+      className="w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-line/60"
+    >
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading
+          title="Contact"
+          subtitle="Let's connect and create something meaningful together."
+          align="center"
+        />
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="glass-card py-10 px-16 rounded-[40px] shadow-2xl shadow-blue-500/10 flex flex-wrap gap-10 justify-center items-center"
-        >
-          {links.map(({ id, child, href, style, ariaLabel }) => (
-            <motion.a
-              key={id}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={ariaLabel}
-              whileHover={{ scale: 1.2, y: -5 }}
-              whileTap={{ scale: 0.9 }}
-              transition={{ type: 'spring', stiffness: 300 }}
-              className={`text-slate-300 transition-colors duration-300 ${style}`}
-            >
-              <div className="p-4 bg-slate-800 rounded-full shadow-lg border border-slate-700/50 hover:border-slate-500/50">
-                {child}
-              </div>
-            </motion.a>
-          ))}
-        </motion.div>
-        
-        <div className="mt-20 text-slate-500 text-sm">
-          <p>&copy; {new Date().getFullYear()} Sudharsan R. All rights reserved.</p>
-        </div>
+        <Reveal className="surface-card max-w-2xl mx-auto p-6 sm:p-10 flex flex-col items-center gap-8">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+            {profile.socialLinks.map((item) => {
+              const isMail = item.id === 'email';
+              return (
+                <MagneticButton
+                  key={item.id}
+                  href={item.href}
+                  target={isMail ? undefined : '_blank'}
+                  rel={isMail ? undefined : 'noopener noreferrer'}
+                  ariaLabel={item.label}
+                  className={`w-14 h-14 rounded-2xl border border-line bg-bg/70 text-muted transition-colors duration-200 ${SOCIAL_HOVER[item.id]}`}
+                >
+                  <span aria-hidden="true">{SOCIAL_ICONS[item.id]}</span>
+                </MagneticButton>
+              );
+            })}
+          </div>
 
+          <MagneticButton
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-7 py-3.5 rounded-full font-medium text-white bg-gradient-to-r from-[#2563eb] to-[#7c3aed] shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 transition-shadow duration-300 gap-2.5"
+          >
+            <FaFileDownload className="text-sm" aria-hidden="true" />
+            <span>Download Resume</span>
+          </MagneticButton>
+        </Reveal>
       </div>
     </section>
   );
