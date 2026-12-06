@@ -6,7 +6,7 @@ export const profile = {
   valueProp:
     'Building scalable web and mobile applications with modern technologies. Turning complex problems into elegant digital experiences.',
   resumeUrl:
-    'https://drive.google.com/file/d/1lXzofBNd2l2LXPQoENaAoSWNRBdrZWpE/view?usp=drive_link',
+    'https://drive.google.com/file/d/1L_Qk2KvwpjY44M1P88rcZ3zM31plHaLW/view?usp=drive_link',
   aboutParagraphs: [
     'I am a Full Stack Developer with hands-on experience in building modern web applications using the MERN stack. I enjoy developing scalable backend systems, designing efficient APIs, and creating responsive user interfaces.',
     'I also build cross-platform mobile applications using React Native with a focus on performance and usability. I am passionate about solving real-world problems through technology and building scalable digital solutions. I continuously focus on improving my development skills and learning modern technologies.',
