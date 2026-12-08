@@ -29,8 +29,7 @@ export const projectsList = [
       'Implemented smart packing checklists to manage and track essential travel items.',
     ],
     techStack: ['React Native'],
-    liveLink:
-      'https://drive.google.com/file/d/1wSHqvD5E-5LV6Pap3RUPCPFjXwA7LP8r/view?usp=drive_link',
-    githubLink: 'https://github.com/Sudharsan2k03/travelapp/releases/download/v3.1.0/travel_app.apk',
+    liveLink: 'https://github.com/Sudharsan2k03/travelapp/releases/download/v3.1.0/travel_app.apk',
+    githubLink: 'https://github.com/Sudharsan2k03/travelapp',
   },
 ];
