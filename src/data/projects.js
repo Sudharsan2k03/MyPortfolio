@@ -5,6 +5,7 @@ export const projectsList = [
       'Developed a web application to manage faculty, subjects, classrooms, and academic schedules.',
       'Implemented workload allocation and an automated timetable generator with conflict prevention.',
       'Built an admin dashboard with reporting features to monitor faculty workload and subject allocation.',
+      'Designed role-based authentication and RESTful APIs using Node.js, Express.js, and MongoDB for secure data management.',
     ],
     techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
     liveLink: 'https://faculty-workload-system-ruddy.vercel.app/login',
